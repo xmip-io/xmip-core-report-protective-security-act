@@ -24,6 +24,7 @@ use report_exposure::{Exposure, Reach};
 use report_safeguard::{ApprovedCryptography, Audited, Duty, Identified, Roles};
 
 /// Säkerhetsskyddslagen.
+#[derive(Clone, Copy, Debug)]
 pub struct ProtectiveSecurityAct;
 
 const REQUIREMENTS: &[&dyn Requirement] = &[

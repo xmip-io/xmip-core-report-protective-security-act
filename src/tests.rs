@@ -14,7 +14,8 @@ fn it_names_each_requirement_once_cites_it_and_judges_nothing() {
 
 #[test]
 fn each_requirement_is_cited_in_the_swedish_form() {
-    let probed = Composed::of(LOCATIONS).probed_with(Box::new(ProtectiveSecurityAct));
+    let composed = Composed::of(LOCATIONS);
+    let probed = composed.probed_with(&ProtectiveSecurityAct);
     assert!(
         probed.rows().all(|row| row.citation.contains(" kap. ")),
         "a chapter and section of the law, its förordning or PMFS 2022:1"
@@ -23,9 +24,8 @@ fn each_requirement_is_cited_in_the_swedish_form() {
 
 #[test]
 fn a_database_on_a_suppliers_server_is_a_gap_the_agreement_closes_outside() {
-    let probed = Composed::of(LOCATIONS)
-        .kept("runtime", report::AtRest::Server("postgresql"))
-        .probed_with(Box::new(ProtectiveSecurityAct));
+    let composed = Composed::of(LOCATIONS).kept("runtime", report::AtRest::Server("postgresql"));
+    let probed = composed.probed_with(&ProtectiveSecurityAct);
     for name in ["Where what Xmip keeps is kept", "Who holds the keys"] {
         let found = &probed.requirement(name).expect("asked").finding;
         assert_eq!(found.state(), State::Gap, "{name}");
